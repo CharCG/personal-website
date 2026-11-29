@@ -1,19 +1,23 @@
 'use client';
 
 import { m } from 'motion/react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 import { FaBars, FaMagnifyingGlass, FaXmark } from 'react-icons/fa6';
 
-import { CommandMenu } from '@/shared/components/layout/command-menu';
 import { navigationItems } from '@/shared/data/navigation';
 import { motionDuration, motionEaseOut } from '@/shared/motion/config';
 import { useReducedMotion } from '@/shared/motion/use-reduced-motion';
 
-const glassClassName = 'border border-border bg-surface/80 backdrop-blur-xl';
+const CommandMenu = dynamic(() => import('@/shared/components/layout/command-menu').then((mod) => mod.CommandMenu), {
+  ssr: false,
+});
+
+const surfaceClassName = 'border border-border bg-surface';
 const controlClassName =
-  'inline-flex min-h-12 shrink-0 touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none';
+  'inline-flex min-h-12 shrink-0 touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none';
 
 function isActivePath(pathname: string, href: string) {
   return href === '/' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
@@ -37,9 +41,9 @@ function NavigationLinks({ pathname, onNavigate, compact = false }: NavigationLi
           href={item.href}
           aria-current={active ? 'page' : undefined}
           onClick={onNavigate}
-          className={`relative flex min-h-12 items-center rounded-full px-8 text-sm font-medium transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none ${
+          className={`relative flex min-h-12 items-center rounded-full px-8 text-sm font-medium transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none ${
             compact ? 'break-words' : 'justify-center whitespace-nowrap'
-          } ${active ? 'text-foreground' : 'text-muted-foreground hover:bg-secondary/80 hover:text-foreground'}`}
+          } ${active ? 'text-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground'}`}
         >
           {active && (
             <m.span
@@ -66,7 +70,14 @@ export function Navbar() {
   const [linksOverflow, setLinksOverflow] = useState(false);
   const [menuPath, setMenuPath] = useState<string | null>(null);
   const [commandOpen, setCommandOpen] = useState(false);
+  const [hasOpenedCommand, setHasOpenedCommand] = useState(false);
+  const [shortcutLabel, setShortcutLabel] = useState('⌘ K');
   const menuOpen = menuPath === pathname;
+
+  useEffect(() => {
+    const isApplePlatform = /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    setShortcutLabel(isApplePlatform ? '⌘ K' : 'Ctrl K');
+  }, []);
 
   useEffect(() => {
     const availableSpace = availableSpaceRef.current;
@@ -92,6 +103,7 @@ export function Navbar() {
       if (event.key.toLowerCase() !== 'k' || (!event.metaKey && !event.ctrlKey)) return;
       event.preventDefault();
       setMenuPath(null);
+      setHasOpenedCommand(true);
       setCommandOpen((current) => !current);
     };
 
@@ -122,6 +134,7 @@ export function Navbar() {
   const closeNavigation = () => setMenuPath(null);
   const openSearch = () => {
     closeNavigation();
+    setHasOpenedCommand(true);
     setCommandOpen(true);
   };
   const searchControl = (
@@ -130,15 +143,15 @@ export function Navbar() {
       onClick={openSearch}
       aria-label="Search pages, projects, and socials. Command or Control K"
       aria-keyshortcuts="Meta+k Control+k"
-      className={`${controlClassName} w-12 bg-secondary/80 px-4 text-muted-foreground hover:bg-secondary hover:text-foreground sm:w-48`}
+      className={`${controlClassName} bg-secondary px-4 text-muted-foreground hover:text-foreground sm:w-48`}
     >
       <FaMagnifyingGlass aria-hidden="true" className="size-4 shrink-0" />
-      <span className="hidden font-normal sm:inline">Search...</span>
+      <span className="font-normal">Search</span>
       <kbd
         aria-hidden="true"
-        className="ml-auto hidden rounded-md bg-surface px-2 font-mono text-xs leading-6 sm:inline-flex"
+        className="ml-auto hidden rounded-md border border-border bg-surface px-2 font-mono text-xs leading-6 text-foreground sm:inline-flex"
       >
-        ⌘ K
+        {shortcutLabel}
       </kbd>
     </button>
   );
@@ -160,7 +173,7 @@ export function Navbar() {
             aria-label="Primary navigation"
             aria-hidden={linksOverflow || undefined}
             inert={linksOverflow}
-            className={`${glassClassName} invisible absolute left-0 top-0 inline-flex w-full items-center gap-4 overflow-hidden rounded-full px-4 py-2 ${
+            className={`${surfaceClassName} invisible absolute left-0 top-0 inline-flex w-full items-center gap-4 overflow-hidden rounded-full px-4 py-2 ${
               linksOverflow ? '' : 'pointer-events-auto md:visible md:relative'
             }`}
           >
@@ -171,7 +184,7 @@ export function Navbar() {
           </nav>
 
           <div
-            className={`${glassClassName} pointer-events-auto flex items-center justify-between gap-2 rounded-full p-2 ${linksOverflow ? '' : 'md:hidden'}`}
+            className={`${surfaceClassName} pointer-events-auto flex items-center justify-between gap-2 rounded-full p-2 ${linksOverflow ? '' : 'md:hidden'}`}
           >
             {searchControl}
             {navigationItems.length > 0 && (
@@ -181,7 +194,7 @@ export function Navbar() {
                 aria-controls={menuId}
                 aria-expanded={menuOpen}
                 aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                className={`${controlClassName} size-12 bg-secondary/80 text-foreground hover:bg-secondary`}
+                className={`${controlClassName} size-12 bg-secondary text-foreground hover:bg-border/60`}
                 onClick={() => setMenuPath(menuOpen ? null : pathname)}
               >
                 {menuOpen ? <FaXmark aria-hidden="true" /> : <FaBars aria-hidden="true" />}
@@ -193,16 +206,16 @@ export function Navbar() {
             <nav
               id={menuId}
               aria-label="Navigation menu"
-              className={`${glassClassName} pointer-events-auto absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-2xl p-4 ${linksOverflow ? '' : 'md:hidden'}`}
+              className={`${surfaceClassName} pointer-events-auto absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-2xl p-4 ${linksOverflow ? '' : 'md:hidden'}`}
             >
-              <ul className="mt-2 space-y-2">
+              <ul className="space-y-2">
                 <NavigationLinks pathname={pathname} onNavigate={closeNavigation} compact />
               </ul>
             </nav>
           )}
         </div>
       </div>
-      <CommandMenu open={commandOpen} onOpenChange={setCommandOpen} />
+      {hasOpenedCommand && <CommandMenu open={commandOpen} onOpenChange={setCommandOpen} />}
     </header>
   );
 }

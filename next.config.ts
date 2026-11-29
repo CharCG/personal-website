@@ -1,5 +1,7 @@
 import type { NextConfig } from 'next';
 
+const allowedDevOrigins = process.env.DEV_ALLOWED_ORIGIN ? [process.env.DEV_ALLOWED_ORIGIN] : [];
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
@@ -10,7 +12,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  allowedDevOrigins: ['192.168.100.126'],
+  ...(allowedDevOrigins.length > 0 ? { allowedDevOrigins } : {}),
 };
 
 export default nextConfig;

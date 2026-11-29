@@ -1,10 +1,13 @@
 import { FaArrowRight } from 'react-icons/fa6';
 
+import { CopyEmailButton } from '@/shared/components/layout/copy-email-button';
 import { SocialLinks } from '@/shared/components/social-links';
 import { ButtonLink } from '@/shared/components/ui/button-link';
 import { emailContact } from '@/shared/data/contacts';
 import { motionStagger } from '@/shared/motion/config';
 import { Reveal } from '@/shared/motion/reveal';
+
+const emailAddress = emailContact.link.replace(/^mailto:/, '');
 
 export function Footer() {
   return (
@@ -18,12 +21,12 @@ export function Footer() {
               <em className="font-accent font-normal not-italic">An Engineer Who Designs</em>
             </p>
             <SocialLinks
-              className="mt-4 flex justify-center gap-6 md:justify-start"
-              linkClassName="text-2xl transition-opacity duration-200 ease-out hover:opacity-70"
+              className="mt-4 flex justify-center gap-2 md:-ml-2 md:justify-start"
+              linkClassName="text-2xl text-primary-foreground hover:bg-primary-foreground/10"
             />
           </div>
 
-          <div className="flex w-full items-start justify-center md:justify-end">
+          <div className="flex w-full flex-col items-center gap-4 md:items-end">
             <ButtonLink href={emailContact.link} variant="inverted">
               Let’s Connect
               <FaArrowRight
@@ -31,6 +34,7 @@ export function Footer() {
                 className="transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1"
               />
             </ButtonLink>
+            <CopyEmailButton email={emailAddress} />
           </div>
         </Reveal>
 

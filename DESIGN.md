@@ -6,8 +6,7 @@ Use this document as the source of truth for all visual and layout decisions.
 
 ## 1. General Principles
 
-- Use the existing color tokens and theme from `globals.css`.
-- Preserve the existing light/dark theme system.
+- Use the existing semantic color tokens and light-only editorial theme from `globals.css`.
 - Keep the design clean, minimal, consistent, and flat.
 - Do not introduce arbitrary design values when this document already defines one.
 - The UI reference determines composition and visual direction.
@@ -59,6 +58,7 @@ Use four typefaces with distinct, consistent roles. Load them with `next/font/go
 | Body SM | 14px    | 14px   | 14px   |
 | Nav     | 14px    | 14px   | 14px   |
 | Button  | 16px    | 16px   | 16px   |
+| Button SM | 14px  | 14px   | 14px   |
 | Caption | 12px    | 12px   | 12px   |
 | Label   | 12px    | 12px   | 12px   |
 
@@ -97,7 +97,7 @@ Apply this system to:
 - container padding
 - content-group spacing
 
-Do not use arbitrary spacing such as `10px`, `18px`, `30px`, or `37px`.
+Do not use arbitrary spacing such as `10px`, `18px`, `30px`, or `37px`. Dense data visualizations (such as the GitHub contribution calendar matrix) may use a `4px` micro-grid gap when `8px` breaks readability.
 
 ### Spacing Hierarchy
 
@@ -159,17 +159,19 @@ Use borders, background colors, and spacing instead of shadows.
 
 ## 7. Colors
 
-- Use semantic colors defined in `globals.css`.
+- Use semantic light-only colors defined in `globals.css`.
 - Prefer tokens such as:
-  - `background`
-  - `foreground`
-  - `muted`
-  - `muted-foreground`
-  - `border`
-  - `primary`
-  - `secondary`
+  - `background` (`#f8f9fa`)
+  - `foreground` (`#0a0a0a`)
+  - `surface` (`#ffffff`)
+  - `secondary` (`#f3f4f6`)
+  - `muted-foreground` (`#59606d` — WCAG AA compliant on `background`, `surface`, and `secondary`)
+  - `border` (`#e5e7eb`)
+  - `primary` (`#111111`)
+  - `primary-foreground` (`#ffffff`)
+  - `success`, `warning`, `info`
 - Do not introduce arbitrary hardcoded colors when an appropriate theme token exists.
-- Maintain sufficient contrast between text and background.
+- Maintain WCAG AA contrast (`>= 4.5:1` for text, `>= 3:1` for UI indicators and focus rings) across all surfaces.
 
 ---
 
