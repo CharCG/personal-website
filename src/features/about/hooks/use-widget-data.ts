@@ -1,26 +1,55 @@
 'use client';
 
-import axios from 'axios';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+
+type WidgetState<T> = {
+  url: string | null;
+  requestId: number;
+  data: T | null;
+  hasError: boolean;
+};
 
 export function useWidgetData<T>(url: string) {
-  const [result, setResult] = useState<{ url: string | null; data: T | null }>({ url: null, data: null });
+  const [requestId, setRequestId] = useState(0);
+  const [state, setState] = useState<WidgetState<T>>({
+    url: null,
+    requestId: -1,
+    data: null,
+    hasError: false,
+  });
 
   useEffect(() => {
     const controller = new AbortController();
 
-    axios
-      .get<T>(url, { signal: controller.signal })
-      .then(({ data }) => {
-        if (!controller.signal.aborted) setResult({ url, data });
+    fetch(url, { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return (await response.json()) as T;
+      })
+      .then((data) => {
+        if (!controller.signal.aborted) {
+          setState({ url, requestId, data, hasError: false });
+        }
       })
       .catch(() => {
-        if (!controller.signal.aborted) setResult({ url, data: null });
+        if (!controller.signal.aborted) {
+          setState({ url, requestId, data: null, hasError: true });
+        }
       });
 
     return () => controller.abort();
-  }, [url]);
+  }, [url, requestId]);
 
-  const isLoading = result.url !== url;
-  return { data: isLoading ? null : result.data, isLoading };
+  const retry = useCallback(() => {
+    setRequestId((current) => current + 1);
+  }, []);
+
+  const isLoading = state.url !== url || state.requestId !== requestId;
+
+  return {
+    data: isLoading ? null : state.data,
+    isLoading,
+    hasError: isLoading ? false : state.hasError,
+    retry,
+  };
 }
