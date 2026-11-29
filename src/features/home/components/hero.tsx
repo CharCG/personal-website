@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FaArrowDown, FaArrowRight, FaArrowUpRightFromSquare, FaFile } from 'react-icons/fa6';
+import { FaArrowDown, FaArrowRight, FaFile } from 'react-icons/fa6';
 
 import { InteractiveMascot } from '@/shared/components/mascot/interactive-mascot';
 import { SocialLinks } from '@/shared/components/social-links';
@@ -15,11 +15,11 @@ export function Hero() {
         <p className="hero-enter text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
           Software Engineer
         </p>
-        <h1 className="hero-enter hero-enter-name mt-4 text-4xl font-bold leading-none tracking-[-0.04em] md:text-5xl lg:text-display">
+        <h1 className="hero-enter hero-enter-name mt-4 text-4xl font-semibold leading-none tracking-[-0.04em] md:text-5xl lg:text-display">
           Charles
         </h1>
         <p className="hero-enter hero-enter-role mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg lg:text-xl">
-          Software engineer in Jakarta designing and building thoughtful web and mobile products.
+          I build scalable, maintainable, and reliable full-stack mobile and web applications.
         </p>
       </div>
 
@@ -33,24 +33,16 @@ export function Hero() {
         <div className="hero-surface z-20 pt-10 pb-8 md:pt-14 md:pb-10">
           <div className="mx-auto w-full max-w-content px-6 lg:px-8">
             <div className="hero-enter hero-enter-actions mx-auto flex max-w-xl flex-col items-stretch gap-4 sm:flex-row sm:justify-center md:gap-6">
-              <ButtonLink href="/projects" size="lg">
-                View Projects
+              <ButtonLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" size="lg">
+                <FaFile aria-hidden="true" />
+                Get Resume
+              </ButtonLink>
+              <ButtonLink href="/about" variant="secondary" size="lg">
+                More About Me
                 <FaArrowRight
                   aria-hidden="true"
                   className="transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1"
                 />
-              </ButtonLink>
-              <ButtonLink
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Get Resume (opens PDF in new tab)"
-                variant="secondary"
-                size="lg"
-              >
-                <FaFile aria-hidden="true" />
-                Get Resume
-                <FaArrowUpRightFromSquare aria-hidden="true" className="text-xs text-muted-foreground" />
               </ButtonLink>
             </div>
 

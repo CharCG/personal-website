@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { FaArrowLeft, FaFolderOpen } from 'react-icons/fa6';
+import { FaArrowLeft } from 'react-icons/fa6';
 
 import { Footer } from '@/shared/components/layout/footer';
 import { Navbar } from '@/shared/components/layout/navbar';
@@ -28,26 +28,18 @@ export default function NotFound() {
           aria-hidden="true"
           className="h-32 w-32 object-contain md:h-36 md:w-36"
         />
-        <p className="mt-6 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-          Error 404
-        </p>
-        <h1 className="mt-4 text-heading-sm font-bold leading-tight tracking-[-0.04em] md:text-4xl lg:text-5xl">
-          Page <span className="font-accent font-normal tracking-normal">Not Found</span>
+        <p className="mt-6 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">404</p>
+        <h1 className="mt-4 text-heading-sm font-semibold leading-tight tracking-[-0.03em] md:text-4xl lg:text-5xl">
+          Page Not Found
         </h1>
-        <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">
-          This page doesn’t exist or may have been moved. Head back home or jump straight into selected works.
+        <p className="mt-4 max-w-sm text-base leading-relaxed text-muted-foreground">
+          This page doesn’t exist or may have been moved. Let’s get you back on track.
         </p>
 
-        <div className="mt-8 flex w-full max-w-md flex-col items-stretch justify-center gap-4 sm:w-auto sm:flex-row">
-          <ButtonLink href="/">
-            <FaArrowLeft aria-hidden="true" />
-            Back to Home
-          </ButtonLink>
-          <ButtonLink href="/projects" variant="secondary">
-            <FaFolderOpen aria-hidden="true" />
-            Browse Projects
-          </ButtonLink>
-        </div>
+        <ButtonLink href="/" className="mt-8">
+          <FaArrowLeft aria-hidden="true" />
+          Back to Home
+        </ButtonLink>
       </main>
 
       <Footer />

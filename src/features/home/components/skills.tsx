@@ -47,11 +47,11 @@ export function SkillsSection() {
     <section id="skills" className="mx-auto max-w-content px-6 pt-12 md:px-6 md:pt-16 lg:px-8 lg:pt-20">
       <Reveal>
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Skills</p>
-        <h2 className="mt-2 text-2xl font-bold tracking-[-0.04em] md:text-heading-sm lg:text-4xl">
-          Tools I <span className="font-accent font-normal tracking-normal">Work</span> With
+        <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] md:text-heading-sm lg:text-4xl">
+          Tools I Work With
         </h2>
         <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg lg:text-xl">
-          Technologies, frameworks, and platforms I use to design and ship products.
+          Technologies, tools, and platforms I use to build and ship products.
         </p>
       </Reveal>
 

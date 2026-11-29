@@ -102,7 +102,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                 {project.demoLink && (
                   <ButtonLink href={project.demoLink} target="_blank" rel="noopener noreferrer" size="sm">
                     <FaGlobe aria-hidden="true" />
-                    Live Demo
+                    Demo
                     <FaArrowUpRightFromSquare aria-hidden="true" className="text-xs opacity-75" />
                   </ButtonLink>
                 )}

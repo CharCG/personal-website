@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { FaArrowUpRightFromSquare, FaFile } from 'react-icons/fa6';
+import { FaFile } from 'react-icons/fa6';
 
 import { GitHubContributionsCard } from '@/features/about/components/github-contributions-card';
 import { GlobeCard } from '@/features/about/components/globe-card';
@@ -14,8 +14,7 @@ import { Reveal } from '@/shared/motion/reveal';
 
 export const metadata: Metadata = {
   title: 'About — Charles',
-  description:
-    'Learn more about Charles, a Jakarta-based software engineer who designs and builds web and mobile apps.',
+  description: 'Learn more about Charles.',
 };
 
 export default function About() {
@@ -28,35 +27,24 @@ export default function About() {
           <div className="grid gap-8 border-b border-border pb-8 md:pb-10 lg:grid-cols-2 lg:gap-16 lg:pb-12">
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">About me</p>
-              <h1 className="mt-4 max-w-xl text-heading-sm font-bold leading-tight tracking-[-0.04em] md:text-4xl lg:text-5xl">
-                I care about the space between{' '}
-                <em className="font-accent font-normal not-italic tracking-normal">useful</em> and{' '}
-                <em className="font-accent font-normal not-italic tracking-normal">delightful</em>.
+              <h1 className="mt-4 max-w-xl text-heading-sm font-semibold leading-tight tracking-[-0.03em] md:text-4xl lg:text-5xl">
+                I care about the space between useful and delightful.
               </h1>
             </div>
 
             <div className="min-w-0 self-end">
               <div className="space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg lg:text-xl">
-                <p>
-                  I’m a Computer Science undergraduate in Jakarta who enjoys working where engineering structure meets
-                  human interface craft.
-                </p>
+                <p>A Computer Science undergraduate who believes technology should solve real human problems.</p>
                 <p className="text-base leading-relaxed md:text-lg">
-                  From mobile apps in Flutter to full-stack web services in React, Next.js, and NestJS, I focus on
-                  shipping clear, dependable software that feels effortless to use.
+                  Passionate about building fullstack applications with a focus on scalable, maintainable, and reliable
+                  systems. Motivated to bring a results-driven mindset, strong collaboration, and practical
+                  problem-solving skills to deliver high-quality solutions.
                 </p>
 
                 <div className="flex flex-col items-start gap-6 pt-4 sm:flex-row sm:items-center">
-                  <ButtonLink
-                    href="/resume.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Get Resume (opens PDF in new tab)"
-                    className="w-full sm:w-auto"
-                  >
+                  <ButtonLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                     <FaFile aria-hidden="true" />
                     Get Resume
-                    <FaArrowUpRightFromSquare aria-hidden="true" className="text-xs opacity-75" />
                   </ButtonLink>
                   <SocialLinks
                     className="flex flex-wrap gap-4"

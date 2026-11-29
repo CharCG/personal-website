@@ -57,7 +57,7 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
         <FaMagnifyingGlass aria-hidden="true" className="shrink-0 text-muted-foreground" />
         <Command.Input
           aria-label="Search pages, projects, and socials"
-          placeholder="Search pages, projects, or stack..."
+          placeholder="Search pages, projects, and socials..."
           className="h-16 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
         />
         <button
@@ -80,7 +80,7 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
 
       <Command.List className="min-h-0 max-h-96 overflow-y-auto overscroll-contain p-2">
         <Command.Empty className="px-4 py-12 text-center text-sm text-muted-foreground">
-          No matching pages, projects, or links. Try searching a technology like React or Flutter.
+          No matching pages or projects.
         </Command.Empty>
 
         <Command.Group heading="Navigation" className={commandGroupClassName}>
@@ -147,7 +147,7 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
             className={commandItemClassName}
           >
             <FaFile aria-hidden="true" className="shrink-0 text-muted-foreground" />
-            <span className="flex-1">Get Resume (PDF)</span>
+            <span className="flex-1">Get Resume</span>
           </Command.Item>
         </Command.Group>
       </Command.List>

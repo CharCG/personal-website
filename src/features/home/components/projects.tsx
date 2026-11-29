@@ -15,11 +15,11 @@ export function ProjectsSection() {
       <Reveal className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Projects</p>
-          <h2 className="mt-2 text-2xl font-bold tracking-[-0.04em] md:text-heading-sm lg:text-4xl">
-            Things I’ve <span className="font-accent font-normal tracking-normal">Built</span>
+          <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] md:text-heading-sm lg:text-4xl">
+            Things I’ve Built
           </h2>
           <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg lg:text-xl">
-            A curated selection of products shaped from problem framing to shipped code.
+            A collection of works that turn ideas into real and useful products.
           </p>
         </div>
         <ButtonLink href="/projects" variant="primary" size="sm" className="whitespace-nowrap">

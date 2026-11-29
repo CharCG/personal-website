@@ -145,7 +145,7 @@ export function Navbar() {
       className={`${controlClassName} bg-secondary px-4 text-muted-foreground hover:text-foreground sm:w-48`}
     >
       <FaMagnifyingGlass aria-hidden="true" className="size-4 shrink-0" />
-      <span className="font-normal">Search</span>
+      <span className="font-normal">Search...</span>
       <kbd
         aria-hidden="true"
         className="ml-auto hidden rounded-md border border-border bg-surface px-2 font-mono text-xs leading-6 text-foreground sm:inline-flex"

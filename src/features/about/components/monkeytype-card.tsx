@@ -51,7 +51,7 @@ export function MonkeytypeCard() {
               </span>
               <span className="text-sm text-muted-foreground">WPM</span>
               <span className="w-full text-sm text-muted-foreground">
-                <span className="font-mono">{personalBest.duration}s</span> test —{' '}
+                <span className="font-mono">{personalBest.duration}</span> seconds ·{' '}
                 {formatLanguage(personalBest.language)}
               </span>
             </div>

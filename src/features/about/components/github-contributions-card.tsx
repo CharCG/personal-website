@@ -26,7 +26,7 @@ export function GitHubContributionsCard() {
     <article className="flex h-full min-w-0 max-w-full flex-col justify-between rounded-2xl border border-border bg-surface p-6">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Code Activity</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">On Vibing</p>
           <h2 className="mt-2 text-xl font-semibold tracking-[-0.03em] md:text-2xl">GitHub Stats</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             {hasCalendar && contributions ? (
@@ -35,7 +35,7 @@ export function GitHubContributionsCard() {
                 contributions this year
               </>
             ) : (
-              `Recent open-source activity from @${githubContact.name}`
+              `Recent work from @${githubContact.name}`
             )}
           </p>
         </div>

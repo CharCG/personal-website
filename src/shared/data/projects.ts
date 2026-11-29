@@ -29,7 +29,7 @@ export const projects: Project[] = [
     description:
       'A surplus food marketplace app that connects local merchants with customers to rescue unsold meals at discounted prices.',
     about:
-      'Why should perfectly good food end up in the trash when there are people willing to enjoy it? Behind every unsold meal is a story of ingredients, time, and effort that deserve better than being discarded. Meanwhile, local merchants lose potential revenue while customers keep searching for affordable meal options. HapHap turns end-of-day surplus into scheduled pickups so good food finds a second chance instead of going to waste.',
+      'Why should perfectly good food end up in the trash when there are people willing to enjoy it? Behind every unsold meal is a story of ingredients, time, and effort that deserve better than being discarded. Meanwhile, local merchants were losing potential revenue while consumers continued searching for affordable meal options. HapHap was created to bridge this gap by helping surplus food find a second chance instead of going to waste.',
     keyFeatures: [
       'Merchant Registration Application',
       'Menu & Surplus Management',
@@ -56,13 +56,8 @@ export const projects: Project[] = [
     description:
       'An AI-powered storytelling app that brings Indonesian folk tales to life through interactive digital experiences.',
     about:
-      'It all started with one simple question: why do so many children know global fairy tales, yet struggle to recognize the stories that shaped their own culture? Growing up, I was surrounded by Indonesian folk tales filled with wisdom, imagination, and values passed down through generations. Rather than letting those stories fade as screen time grows, Katasaka reimagines them as interactive, illustrated reading journeys.',
-    keyFeatures: [
-      'Interactive Indonesian Folk Tale Library',
-      'AI-Guided Branching Story Progression',
-      'Cultural Glossary & Moral Takeaways',
-      'Child-Friendly Illustrated Reading Flow',
-    ],
+      'It all started with one simple question, why do so many children know global fairy tales, yet struggle to recognize the stories that shaped their own culture? Growing up, I was surrounded by Indonesian folk tales filled with wisdom, imagination, and values passed down through generations. Yet as technology became a bigger part of daily life, I noticed these stories becoming less visible. Rather than letting these stories fade over time, I saw an opportunity to bring them to life through Katasaka.',
+    keyFeatures: [],
     technologies: ['React', 'Tailwind CSS', 'Vite', 'Express.js', 'Prisma', 'PostgreSQL', 'Figma'],
     repositoryLink: 'https://github.com/MikeKomari/Garuda_Hacks_JayaManggala',
     demoLink: null,
@@ -79,13 +74,8 @@ export const projects: Project[] = [
     description:
       'A laundry marketplace that connects customers with trusted local merchants through seamless pickup and delivery.',
     about:
-      'Everyday errands have moved online, yet neighborhood laundry still depends on phone chats, paper receipts, and guesswork around pickup times. Klean brings customers, local laundry merchants, and courier handoffs into one clear web workflow—from service selection and transparent pricing to live order status.',
-    keyFeatures: [
-      'Nearby Laundry Merchant Discovery & Pricing',
-      'Scheduled Pickup & Delivery Booking',
-      'Step-by-Step Laundry Order Status Tracking',
-      'Merchant Order Queue & Service Management',
-    ],
+      'Convenience has become an expectation in everyday services, yet laundry often remains a manual and time-consuming experience. Customers expect seamless scheduling and order tracking, while many laundry businesses still rely on fragmented workflows. Klean was created to bridge this gap by bringing customers, merchants, and delivery services into one seamless experience.',
+    keyFeatures: [],
     technologies: ['React', 'Tailwind CSS', 'Vite', 'Express.js', 'Prisma', 'PostgreSQL'],
     repositoryLink: 'https://github.com/charcg/klean',
     demoLink: 'https://klean-fe.vercel.app',
@@ -102,18 +92,13 @@ export const projects: Project[] = [
     description:
       'An AI-powered platform that classifies waste images to help users sort and dispose of waste correctly.',
     about:
-      'Sorting household waste sounds straightforward until you stand in front of multiple bins unsure where composite packaging belongs. Bersih.In pairs a React web client with a Flask computer-vision backend so anyone can snap or upload a photo and immediately see the waste category along with practical disposal guidance.',
-    keyFeatures: [
-      'Image Upload & Instant Waste Classification',
-      'Flask AI Model Inference API',
-      'Actionable Sorting & Disposal Guidelines',
-      'Classification History & Waste Category Overview',
-    ],
+      'Waste sorting is often overlooked, yet it is important in effective waste management. Many people want to dispose of waste responsibly but lack the knowledge to identify different waste types correctly. Bersih.In was created to make waste classification more accessible through AI-powered image classification, helping users make informed disposal decisions.',
+    keyFeatures: [],
     technologies: ['React', 'Tailwind CSS', 'Vite', 'Express.js', 'Flask'],
     repositoryLink: 'https://github.com/charcg/bersih-in',
     demoLink: 'https://bersih-in-ai.vercel.app',
     images: ['/images/projects/bersih-in/bersih-in-1.png'],
-    featured: false,
+    featured: true,
   },
   {
     slug: 'karyaloka',
@@ -124,19 +109,13 @@ export const projects: Project[] = [
     type: 'Web App',
     description:
       'A freelance marketplace that connects clients and freelancers through a swipe-based matching experience.',
-    about:
-      'Traditional freelance boards bury both sides under repetitive bids and cluttered search filters. Karyaloka flips discovery into a fast, card-driven matching flow where clients browse curated talent profiles and freelancers surface relevant briefs—reducing the back-and-forth before a real conversation starts.',
-    keyFeatures: [
-      'Swipe-Based Client & Freelancer Matching',
-      'Structured Talent Portfolios & Skill Tags',
-      'Brief Creation & Mutual Match Shortlists',
-      'Full-Stack REST API with Relational Matching State',
-    ],
+    about: '',
+    keyFeatures: [],
     technologies: ['React', 'Tailwind CSS', 'Vite', 'Express.js', 'Prisma', 'PostgreSQL'],
     repositoryLink: 'https://github.com/charcg/karyaloka',
     demoLink: 'https://karyaloka-fe.vercel.app',
     images: ['/images/projects/karyaloka/karyaloka-1.png', '/images/projects/karyaloka/karyaloka-2.png'],
-    featured: false,
+    featured: true,
   },
   {
     slug: 'arunika',
@@ -148,13 +127,8 @@ export const projects: Project[] = [
     description:
       'A learning management system that unifies academic tools, resources, and campus services into one platform.',
     about:
-      'University students often juggle separate portals for class schedules, course materials, attendance, and campus announcements. Arunika consolidates those disconnected touchpoints into a single mobile Smart Campus experience designed around clarity, fast daily check-ins, and cohesive visual hierarchy.',
-    keyFeatures: [
-      'Unified Class Schedule & Assignment Dashboard',
-      'Course Materials & Academic Announcements Hub',
-      'Campus Services & Student Profile Directory',
-      'Componentized Mobile Design System in Figma',
-    ],
+      'Students often rely on multiple platforms to manage different aspects of campus life. This fragmented experience can make it difficult to stay organized and connected. Arunika was created as a Smart Campus Experience platform that unifies essential academic and campus services into a single application.',
+    keyFeatures: [],
     technologies: ['Figma'],
     repositoryLink: null,
     demoLink: null,
