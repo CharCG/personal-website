@@ -14,7 +14,8 @@ import { Reveal } from '@/shared/motion/reveal';
 
 export const metadata: Metadata = {
   title: 'About — Charles',
-  description: 'Learn more about Charles, a Jakarta-based software engineer who designs and builds web and mobile apps.',
+  description:
+    'Learn more about Charles, a Jakarta-based software engineer who designs and builds web and mobile apps.',
 };
 
 export default function About() {

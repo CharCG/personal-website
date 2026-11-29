@@ -12,12 +12,7 @@ type ProjectCardProps = {
   preload?: boolean;
 };
 
-export function ProjectCard({
-  project,
-  headingLevel = 'h2',
-  variant = 'default',
-  preload = false,
-}: ProjectCardProps) {
+export function ProjectCard({ project, headingLevel = 'h2', variant = 'default', preload = false }: ProjectCardProps) {
   const Heading = headingLevel;
   const previewImage = project.images[0];
   const featured = variant === 'featured';

@@ -4,7 +4,7 @@ import { m } from 'motion/react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import { FaBars, FaMagnifyingGlass, FaXmark } from 'react-icons/fa6';
 
 import { navigationItems } from '@/shared/data/navigation';
@@ -22,6 +22,10 @@ const controlClassName =
 function isActivePath(pathname: string, href: string) {
   return href === '/' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 }
+
+const subscribeNoop = () => () => undefined;
+const getShortcutSnapshot = () => (/Mac|iPhone|iPad|iPod/i.test(navigator.userAgent) ? '⌘ K' : 'Ctrl K');
+const getShortcutServerSnapshot = () => '⌘ K';
 
 type NavigationLinksProps = {
   pathname: string;
@@ -71,13 +75,8 @@ export function Navbar() {
   const [menuPath, setMenuPath] = useState<string | null>(null);
   const [commandOpen, setCommandOpen] = useState(false);
   const [hasOpenedCommand, setHasOpenedCommand] = useState(false);
-  const [shortcutLabel, setShortcutLabel] = useState('⌘ K');
+  const shortcutLabel = useSyncExternalStore(subscribeNoop, getShortcutSnapshot, getShortcutServerSnapshot);
   const menuOpen = menuPath === pathname;
-
-  useEffect(() => {
-    const isApplePlatform = /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    setShortcutLabel(isApplePlatform ? '⌘ K' : 'Ctrl K');
-  }, []);
 
   useEffect(() => {
     const availableSpace = availableSpaceRef.current;

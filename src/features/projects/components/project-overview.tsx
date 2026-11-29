@@ -46,11 +46,7 @@ export function ProjectOverview({ project, className = '' }: ProjectOverviewProp
 
       <div className="mt-6 border-t border-border pt-6">
         <h2 className="text-lg font-semibold">Technology Stack</h2>
-        <TechnologyList
-          technologies={project.technologies}
-          label={`${project.title} technologies`}
-          className="mt-4"
-        />
+        <TechnologyList technologies={project.technologies} label={`${project.title} technologies`} className="mt-4" />
       </div>
     </aside>
   );
