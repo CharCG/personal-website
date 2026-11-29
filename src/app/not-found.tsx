@@ -13,8 +13,8 @@ export default function NotFound() {
   return (
     <div className="page-glow flex min-h-screen flex-col">
       <main className="flex flex-1 flex-col items-center justify-center px-6 py-24 text-center md:py-32 lg:px-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.4em] text-muted-foreground">404</p>
-        <h1 className="mt-4 text-3xl font-bold leading-tight tracking-[-0.04em] md:text-4xl lg:text-5xl">
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">404</p>
+        <h1 className="mt-4 text-heading-sm font-semibold leading-tight tracking-[-0.05em] md:text-4xl lg:text-5xl">
           Page Not Found
         </h1>
         <p className="mt-4 max-w-sm text-base leading-relaxed text-muted-foreground">

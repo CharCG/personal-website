@@ -18,7 +18,7 @@ export function ProjectCard({ project, headingLevel = 'h2', variant = 'default' 
 
   return (
     <article
-      className={`group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface p-4 transition-[border-color,transform] duration-200 ease-out hover:border-foreground/20 motion-safe:active:scale-[0.99] ${featured ? 'md:flex-row-reverse md:gap-8 md:p-6' : ''}`}
+      className={`group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface p-4 transition-[border-color,transform] duration-200 ease-out hover:border-foreground/20 motion-safe:active:scale-[0.99] md:p-6 ${featured ? 'md:flex-row-reverse md:gap-8' : ''}`}
     >
       <Link
         href={`/projects/${project.slug}`}

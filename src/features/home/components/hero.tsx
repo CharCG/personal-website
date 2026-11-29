@@ -12,7 +12,7 @@ export function Hero() {
         <p className="hero-enter hero-enter-eyebrow text-xs font-semibold uppercase tracking-[0.5em] text-muted-foreground">
           Software Engineer
         </p>
-        <h1 className="hero-enter hero-enter-name mt-4 text-4xl font-bold leading-none tracking-[-0.05em] md:text-5xl lg:text-display">
+        <h1 className="hero-enter hero-enter-name mt-4 text-4xl font-semibold leading-none tracking-[-0.05em] md:text-5xl lg:text-display">
           Charles
         </h1>
         <p className="hero-enter hero-enter-role mt-4 text-base text-muted-foreground md:text-lg lg:text-xl">
@@ -54,7 +54,7 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-8 z-30 mx-auto flex max-w-content justify-center px-6 lg:px-8">
         <Link
           href="#skills"
-          className="hero-enter hero-enter-scroll pointer-events-auto inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground transition-colors duration-200 ease-out hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+          className="hero-enter hero-enter-scroll pointer-events-auto inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground transition-colors duration-200 ease-out hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
         >
           Scroll
           <FaArrowDown className="hero-scroll-icon" aria-hidden="true" />

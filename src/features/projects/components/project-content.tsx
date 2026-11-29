@@ -14,7 +14,7 @@ export function ProjectContent({ about, keyFeatures }: ProjectContentProps) {
         <div>
           {hasAbout && (
             <section aria-labelledby="about-project">
-              <h2 id="about-project" className="text-2xl font-semibold tracking-[-0.03em]">
+              <h2 id="about-project" className="text-2xl font-semibold tracking-[-0.05em]">
                 About
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">{about}</p>
@@ -23,7 +23,7 @@ export function ProjectContent({ about, keyFeatures }: ProjectContentProps) {
 
           {features.length > 0 && (
             <section className={hasAbout ? 'mt-8' : ''} aria-labelledby="key-features">
-              <h2 id="key-features" className="text-2xl font-semibold tracking-[-0.03em]">
+              <h2 id="key-features" className="text-2xl font-semibold tracking-[-0.05em]">
                 Key Features
               </h2>
               <ul className="mt-4 grid gap-4 sm:grid-cols-2">

@@ -17,8 +17,8 @@ export function SpotifyCard() {
     <article className="flex h-full min-h-56 flex-col rounded-2xl border border-border bg-surface p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.4em] text-muted-foreground">On Listening</p>
-          <h2 className="mt-2 text-xl font-semibold tracking-[-0.03em] md:text-2xl">Recently Listening</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">On Listening</p>
+          <h2 className="mt-2 text-xl font-semibold tracking-[-0.05em] md:text-2xl">Recently Listening</h2>
         </div>
         <BrandIcon icon={siSpotify} className="h-8 w-8 shrink-0" />
       </div>

@@ -17,8 +17,8 @@ export function GitHubContributionsCard() {
     <article className="h-full min-w-0 max-w-full rounded-2xl border border-border bg-surface p-6">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.4em] text-muted-foreground">On Vibing</p>
-          <h2 className="mt-2 text-xl font-semibold tracking-[-0.03em] md:text-2xl">GitHub Stats</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">On Vibing</p>
+          <h2 className="mt-2 text-xl font-semibold tracking-[-0.05em] md:text-2xl">GitHub Stats</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             {hasCalendar
               ? `${contributions?.totalContributions} contributions this year`

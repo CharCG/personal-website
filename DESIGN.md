@@ -6,8 +6,7 @@ Use this document as the source of truth for all visual and layout decisions.
 
 ## 1. General Principles
 
-- Use the existing color tokens and theme from `globals.css`.
-- Preserve the existing light/dark theme system.
+- Use the existing semantic color tokens and light-only editorial theme from `globals.css`.
 - Keep the design clean, minimal, consistent, and flat.
 - Do not introduce arbitrary design values when this document already defines one.
 - The UI reference determines composition and visual direction.
@@ -39,12 +38,11 @@ Keep page alignment consistent across all sections and pages.
 
 ## 3. Typography
 
-Use four typefaces with distinct, consistent roles. Load them with `next/font/google`.
+Use two typefaces with distinct, consistent roles. Load them with `next/font/google`.
 
-- **Instrument Sans** is the default for body text, navigation, buttons, eyebrows, labels, and captions.
-- **Bricolage Grotesque** is for display text and semantic headings (`h1`–`h4`).
-- **JetBrains Mono** is reserved for numeric stats, timelines, keyboard shortcuts, and code-like metadata. Do not use it for normal prose or eyebrows.
-- **Architects Daughter** is a sparing accent for short expressive phrases, such as the footer tagline and selected words in section headings. Do not use it for paragraphs, UI controls, or metadata.
+- **Instrument Sans** is the sole UI and editorial typeface for display text, semantic headings (`h1`–`h4`), body copy, navigation, buttons, labels, and captions.
+- **JetBrains Mono** is reserved for numeric stats, timelines, keyboard shortcuts, and code-like metadata. Do not use it for normal prose.
+- Do not introduce comic, handwritten, or novelty display fonts.
 - Keep the typography scale below unchanged across font roles.
 
 | Style   | Desktop | Tablet | Mobile |
@@ -59,6 +57,7 @@ Use four typefaces with distinct, consistent roles. Load them with `next/font/go
 | Body SM | 14px    | 14px   | 14px   |
 | Nav     | 14px    | 14px   | 14px   |
 | Button  | 16px    | 16px   | 16px   |
+| Button SM | 14px  | 14px   | 14px   |
 | Caption | 12px    | 12px   | 12px   |
 | Label   | 12px    | 12px   | 12px   |
 
@@ -97,7 +96,7 @@ Apply this system to:
 - container padding
 - content-group spacing
 
-Do not use arbitrary spacing such as `10px`, `18px`, `30px`, or `37px`.
+Do not use arbitrary spacing such as `10px`, `18px`, `30px`, or `37px`. Dense data visualizations (such as the GitHub contribution calendar matrix) may use a `4px` micro-grid gap when `8px` breaks readability.
 
 ### Spacing Hierarchy
 
@@ -159,17 +158,19 @@ Use borders, background colors, and spacing instead of shadows.
 
 ## 7. Colors
 
-- Use semantic colors defined in `globals.css`.
+- Use semantic light-only neutral colors defined in `globals.css`.
 - Prefer tokens such as:
-  - `background`
-  - `foreground`
-  - `muted`
-  - `muted-foreground`
-  - `border`
-  - `primary`
-  - `secondary`
+  - `background` (`#fafafa`)
+  - `foreground` (`#09090b`)
+  - `surface` (`#ffffff`)
+  - `secondary` (`#f4f4f5`)
+  - `muted-foreground` (`#52525b` — WCAG AA+ compliant on `background`, `surface`, and `secondary`)
+  - `border` (`#e4e4e7`)
+  - `primary` (`#09090b`)
+  - `primary-foreground` (`#ffffff`)
+  - `success`, `warning`, `info`
 - Do not introduce arbitrary hardcoded colors when an appropriate theme token exists.
-- Maintain sufficient contrast between text and background.
+- Maintain WCAG AA contrast (`>= 4.5:1` for text, `>= 3:1` for UI indicators and focus rings) across all surfaces.
 
 ---
 

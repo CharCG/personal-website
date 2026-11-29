@@ -22,8 +22,8 @@ export function MonkeytypeCard() {
     <article className="flex h-full min-h-56 flex-col rounded-2xl border border-border bg-surface p-6">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.4em] text-muted-foreground">On Typing</p>
-          <h2 className="mt-2 text-xl font-semibold tracking-[-0.03em] md:text-2xl">Monkeytype Stats</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">On Typing</p>
+          <h2 className="mt-2 text-xl font-semibold tracking-[-0.05em] md:text-2xl">Monkeytype Stats</h2>
         </div>
         <ButtonLink href={monkeytypeContact.link} target="_blank" rel="noopener noreferrer" variant="primary" size="sm">
           <BrandIcon icon={siMonkeytype} className="h-4 w-4 shrink-0" />
@@ -34,7 +34,7 @@ export function MonkeytypeCard() {
       {personalBest ? (
         <div className="mt-6 flex flex-1 flex-col justify-end">
           <div className="flex flex-wrap items-end gap-x-2 gap-y-1">
-            <span className="font-mono text-4xl font-semibold leading-none tracking-[-0.04em]">
+            <span className="font-mono text-4xl font-semibold leading-none tracking-[-0.05em]">
               <CountUp to={Math.round(personalBest.wpm)} />
             </span>
             <span className="text-sm text-muted-foreground">WPM</span>

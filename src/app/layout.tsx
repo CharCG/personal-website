@@ -1,7 +1,7 @@
 import './globals.css';
 
 import type { Metadata } from 'next';
-import { Architects_Daughter, Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+import { Instrument_Sans, JetBrains_Mono } from 'next/font/google';
 
 import { MotionProvider } from '@/shared/motion/motion-provider';
 
@@ -10,19 +10,8 @@ const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
 });
 
-const bricolageGrotesque = Bricolage_Grotesque({
-  variable: '--font-bricolage-grotesque',
-  subsets: ['latin'],
-});
-
 const jetBrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains-mono',
-  subsets: ['latin'],
-});
-
-const architectsDaughter = Architects_Daughter({
-  weight: '400',
-  variable: '--font-architects-daughter',
   subsets: ['latin'],
 });
 
@@ -34,9 +23,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en">
-      <body
-        className={`${instrumentSans.variable} ${bricolageGrotesque.variable} ${jetBrainsMono.variable} ${architectsDaughter.variable}`}
-      >
+      <body className={`${instrumentSans.variable} ${jetBrainsMono.variable}`}>
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

@@ -2,8 +2,8 @@
 
 @theme inline {
   --font-sans: var(--font-instrument-sans), Arial, sans-serif;
+  --font-heading: var(--font-instrument-sans), Arial, sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
-  --font-accent: var(--font-architects-daughter), cursive;
   --container-content: 75rem;
   --text-heading-sm: 1.75rem;
   --text-display: 4rem;
@@ -26,20 +26,22 @@
 }
 
 :root {
-  --background: #f8f9fa;
-  --foreground: #0a0a0a;
+  color-scheme: light;
+
+  --background: #fafafa;
+  --foreground: #09090b;
 
   --surface: #ffffff;
-  --muted-foreground: #6b7280;
+  --muted-foreground: #52525b;
 
-  --primary: #111111;
+  --primary: #09090b;
   --primary-foreground: #ffffff;
 
-  --secondary: #f3f4f6;
-  --border: #e5e7eb;
+  --secondary: #f4f4f5;
+  --border: #e4e4e7;
 
-  --success: #16a34a;
-  --warning: #ca8a04;
+  --success: #15803d;
+  --warning: #a16207;
   --info: #2563eb;
 
   --motion-fast: 200ms;
@@ -57,6 +59,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-instrument-sans), Arial, sans-serif;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
@@ -64,7 +67,8 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-bricolage-grotesque), Arial, sans-serif;
+  font-family: var(--font-instrument-sans), Arial, sans-serif;
+  text-wrap: balance;
 }
 
 * {
@@ -83,12 +87,6 @@ a {
 ::selection {
   background: var(--primary);
   color: var(--primary-foreground);
-}
-
-.page-glow {
-  background:
-    radial-gradient(circle at 50% 8%, color-mix(in srgb, var(--surface) 96%, transparent) 0, transparent 32%),
-    var(--background);
 }
 
 .hero-layout {

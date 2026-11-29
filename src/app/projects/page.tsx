@@ -21,8 +21,8 @@ export default function ProjectsPage() {
         <section className="mx-auto w-full max-w-content px-6 pt-32 md:px-6 md:pt-40 lg:px-8">
           <Reveal className="grid gap-6 md:grid-cols-2 md:items-end md:gap-16">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.4em] text-muted-foreground">Projects</p>
-              <h1 className="mt-4 text-heading-sm font-bold leading-tight tracking-[-0.04em] md:text-4xl lg:text-5xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Projects</p>
+              <h1 className="mt-4 text-heading-sm font-semibold leading-tight tracking-[-0.05em] md:text-4xl lg:text-5xl">
                 Selected Works
               </h1>
             </div>

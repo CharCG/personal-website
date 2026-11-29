@@ -26,11 +26,9 @@ export default function About() {
         <section className="mx-auto w-full min-w-0 max-w-content px-6 pt-32 md:px-6 md:pt-40 lg:px-8">
           <div className="grid gap-8 border-b border-border pb-8 md:pb-10 lg:grid-cols-2 lg:gap-16 lg:pb-12">
             <Reveal className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.4em] text-muted-foreground">About me</p>
-              <h1 className="mt-4 max-w-xl text-heading-sm font-bold leading-tight tracking-[-0.04em] md:text-4xl lg:text-5xl">
-                I care about the space between{' '}
-                <em className="font-accent font-normal not-italic tracking-normal">useful</em> and{' '}
-                <em className="font-accent font-normal not-italic tracking-normal">delightful</em>.
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">About me</p>
+              <h1 className="mt-4 max-w-xl text-heading-sm font-semibold leading-tight tracking-[-0.05em] md:text-4xl lg:text-5xl">
+                I care about the space between useful and delightful.
               </h1>
             </Reveal>
 

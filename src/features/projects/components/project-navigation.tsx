@@ -23,10 +23,10 @@ export function ProjectNavigation({ previousProject, nextProject }: ProjectNavig
               className="shrink-0 text-lg transition-transform duration-200 ease-out motion-safe:group-hover:-translate-x-1"
             />
             <span className="flex min-w-0 flex-1 flex-col items-start">
-              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
                 Previous Project
               </span>
-              <span className="mt-2 text-xl font-semibold tracking-[-0.03em]">{previousProject.title}</span>
+              <span className="mt-2 text-xl font-semibold tracking-[-0.05em]">{previousProject.title}</span>
             </span>
           </Link>
         )}
@@ -39,10 +39,10 @@ export function ProjectNavigation({ previousProject, nextProject }: ProjectNavig
             }`}
           >
             <span className="flex min-w-0 flex-1 flex-col items-end">
-              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
                 Next Project
               </span>
-              <span className="mt-2 text-xl font-semibold tracking-[-0.03em]">{nextProject.title}</span>
+              <span className="mt-2 text-xl font-semibold tracking-[-0.05em]">{nextProject.title}</span>
             </span>
             <FaArrowRight
               aria-hidden="true"
