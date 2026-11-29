@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FaArrowDown, FaArrowRight, FaFile } from 'react-icons/fa6';
+import { FaArrowDown, FaArrowRight, FaArrowUpRightFromSquare, FaFile } from 'react-icons/fa6';
 
 import { InteractiveMascot } from '@/shared/components/mascot/interactive-mascot';
 import { SocialLinks } from '@/shared/components/social-links';
@@ -7,58 +7,69 @@ import { ButtonLink } from '@/shared/components/ui/button-link';
 
 export function Hero() {
   return (
-    <section id="home" className="hero-layout relative h-svh min-h-[800px] overflow-hidden">
-      <div className="relative z-10 mx-auto px-6 pt-32 text-center md:pt-40 lg:pt-48">
-        <p className="hero-enter hero-enter-eyebrow text-xs font-semibold uppercase tracking-[0.5em] text-muted-foreground">
+    <section
+      id="home"
+      className="relative flex min-h-svh flex-col justify-between overflow-x-clip bg-background pt-28 md:pt-36 lg:pt-40"
+    >
+      <div className="relative z-10 mx-auto w-full max-w-content px-6 pb-8 text-center md:pb-12 lg:px-8">
+        <p className="hero-enter text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
           Software Engineer
         </p>
-        <h1 className="hero-enter hero-enter-name mt-4 text-4xl font-bold leading-none tracking-[-0.05em] md:text-5xl lg:text-display">
+        <h1 className="hero-enter hero-enter-name mt-4 text-4xl font-bold leading-none tracking-[-0.04em] md:text-5xl lg:text-display">
           Charles
         </h1>
-        <p className="hero-enter hero-enter-role mt-4 text-base text-muted-foreground md:text-lg lg:text-xl">
-          I build scalable, maintainable, and reliable full-stack mobile and web applications.
+        <p className="hero-enter hero-enter-role mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg lg:text-xl">
+          Software engineer in Jakarta designing and building thoughtful web and mobile products.
         </p>
       </div>
 
-      <div className="hero-mascot absolute left-1/2 z-10 -translate-x-1/2">
-        <div className="hero-enter hero-enter-mascot absolute inset-0">
-          <InteractiveMascot
-            priority
-            sizes="(max-width: 767px) 256px, (max-width: 1023px) 344px, 400px"
-            className="absolute left-0 top-1/2 aspect-square w-full -translate-y-1/2"
-          />
+      <div className="hero-stage">
+        <div className="hero-mascot relative z-10 mx-auto">
+          <div className="hero-enter hero-enter-mascot relative h-full w-full">
+            <InteractiveMascot className="h-full w-full cursor-pointer" />
+          </div>
         </div>
-      </div>
 
-      <div className="hero-surface absolute z-20">
-        <div className="hero-enter hero-enter-actions relative z-10 mx-auto flex w-screen max-w-2xl flex-col items-stretch gap-4 px-6 pt-12 md:flex-row md:justify-center md:gap-6 md:pt-16">
-          <ButtonLink href="/resume.pdf" target="_blank" rel="noopener noreferrer" size="lg">
-            <FaFile aria-hidden="true" />
-            Get Resume
-          </ButtonLink>
-          <ButtonLink href="/about" variant="secondary" size="lg">
-            More About Me
-            <FaArrowRight
-              aria-hidden="true"
-              className="transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1"
+        <div className="hero-surface z-20 pt-10 pb-8 md:pt-14 md:pb-10">
+          <div className="mx-auto w-full max-w-content px-6 lg:px-8">
+            <div className="hero-enter hero-enter-actions mx-auto flex max-w-xl flex-col items-stretch gap-4 sm:flex-row sm:justify-center md:gap-6">
+              <ButtonLink href="/projects" size="lg">
+                View Projects
+                <FaArrowRight
+                  aria-hidden="true"
+                  className="transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1"
+                />
+              </ButtonLink>
+              <ButtonLink
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Get Resume (opens PDF in new tab)"
+                variant="secondary"
+                size="lg"
+              >
+                <FaFile aria-hidden="true" />
+                Get Resume
+                <FaArrowUpRightFromSquare aria-hidden="true" className="text-xs text-muted-foreground" />
+              </ButtonLink>
+            </div>
+
+            <SocialLinks
+              className="hero-enter hero-enter-socials mt-6 flex justify-center gap-4 md:mt-8"
+              linkClassName="text-2xl text-primary hover:bg-secondary md:text-3xl"
             />
-          </ButtonLink>
+
+            <div className="mt-6 flex justify-center md:mt-8">
+              <Link
+                href="#skills"
+                className="hero-enter hero-enter-scroll inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground transition-colors duration-200 ease-out hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+              >
+                Scroll
+                <FaArrowDown className="hero-scroll-icon" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
-
-        <SocialLinks
-          className="hero-enter hero-enter-socials relative z-10 mt-8 flex justify-center gap-8 md:mt-10"
-          linkClassName="text-3xl text-primary transition-opacity duration-200 ease-out hover:opacity-70"
-        />
-      </div>
-
-      <div className="pointer-events-none absolute inset-x-0 bottom-8 z-30 mx-auto flex max-w-content justify-center px-6 lg:px-8">
-        <Link
-          href="#skills"
-          className="hero-enter hero-enter-scroll pointer-events-auto inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground transition-colors duration-200 ease-out hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-        >
-          Scroll
-          <FaArrowDown className="hero-scroll-icon" aria-hidden="true" />
-        </Link>
       </div>
     </section>
   );

@@ -1,179 +1,129 @@
 'use client';
 
-import { useInView } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { type KeyboardEvent, useRef, useState } from 'react';
 
 import { BrandIcon } from '@/shared/components/brand-icon';
 import { skillCategories, type SkillCategory } from '@/shared/data/skills';
 import { motionStagger } from '@/shared/motion/config';
 import { Reveal } from '@/shared/motion/reveal';
-import { useReducedMotion } from '@/shared/motion/use-reduced-motion';
-
-type CategoryListProps = {
-  activeCategoryId: SkillCategory['id'];
-  repeated?: boolean;
-  onSelect: (id: SkillCategory['id']) => void;
-};
-
-const AUTO_ROTATE_MS = 10000;
-
-function CategoryList({ activeCategoryId, repeated = false, onSelect }: CategoryListProps) {
-  return (
-    <div
-      className={`skills-category-list ${repeated ? 'skills-category-list-repeat' : ''}`}
-      aria-hidden={repeated || undefined}
-    >
-      {skillCategories.map((category) => {
-        const active = category.id === activeCategoryId;
-
-        return (
-          <button
-            key={category.id}
-            type="button"
-            aria-pressed={active}
-            tabIndex={repeated ? -1 : undefined}
-            className={`skills-category-item cursor-pointer text-lg transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground md:text-xl ${
-              active
-                ? 'bg-primary font-semibold text-primary-foreground'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-            onClick={() => onSelect(category.id)}
-          >
-            {category.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
 
 export function SkillsSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
   const [activeCategoryId, setActiveCategoryId] = useState<SkillCategory['id']>(skillCategories[0]?.id ?? '');
-  const isInView = useInView(sectionRef);
-  const [isPointerOver, setIsPointerOver] = useState(false);
-  const [isFocusWithin, setIsFocusWithin] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
-  const [isPageVisible, setIsPageVisible] = useState(true);
-  const activeCategory = skillCategories.find((category) => category.id === activeCategoryId) ?? skillCategories[0];
-  const isPaused = isPointerOver || isFocusWithin;
-  const isAutoRotating = isInView && isPageVisible && !isPaused && !prefersReducedMotion && skillCategories.length > 1;
-
-  useEffect(() => {
-    const updatePageVisibility = () => setIsPageVisible(!document.hidden);
-
-    updatePageVisibility();
-    document.addEventListener('visibilitychange', updatePageVisibility);
-
-    return () => {
-      document.removeEventListener('visibilitychange', updatePageVisibility);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!isAutoRotating) return;
-
-    const timer = window.setTimeout(() => {
-      const currentIndex = skillCategories.findIndex((category) => category.id === activeCategoryId);
-      setActiveCategoryId(skillCategories[(currentIndex + 1) % skillCategories.length].id);
-    }, AUTO_ROTATE_MS);
-
-    return () => window.clearTimeout(timer);
-  }, [activeCategoryId, isAutoRotating]);
-
-  const setMarqueeSpeed = (rate: number) => {
-    trackRef.current?.getAnimations().forEach((animation) => animation.updatePlaybackRate(rate));
-  };
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const activeIndex = Math.max(
+    skillCategories.findIndex((category) => category.id === activeCategoryId),
+    0,
+  );
+  const activeCategory = skillCategories[activeIndex];
 
   if (!activeCategory) return null;
 
+  const focusTab = (index: number) => {
+    const target = skillCategories[index];
+    if (!target) return;
+    setActiveCategoryId(target.id);
+    tabRefs.current[index]?.focus();
+  };
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = skillCategories.length;
+
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      focusTab((index + 1) % count);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      focusTab((index - 1 + count) % count);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      focusTab(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      focusTab(count - 1);
+    }
+  };
+
   return (
-    <section
-      ref={sectionRef}
-      id="skills"
-      className="mx-auto max-w-content px-6 pt-12 md:px-6 md:pt-16 lg:px-8 lg:pt-20"
-    >
+    <section id="skills" className="mx-auto max-w-content px-6 pt-12 md:px-6 md:pt-16 lg:px-8 lg:pt-20">
       <Reveal>
-        <p className="text-xs font-semibold uppercase tracking-[0.4em] text-muted-foreground">Skills</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Skills</p>
         <h2 className="mt-2 text-2xl font-bold tracking-[-0.04em] md:text-heading-sm lg:text-4xl">
           Tools I <span className="font-accent font-normal tracking-normal">Work</span> With
         </h2>
-        <p className="mt-2 text-base text-muted-foreground md:text-lg">
-          Technologies, tools, and platforms I use to build and ship products.
+        <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg lg:text-xl">
+          Technologies, frameworks, and platforms I use to design and ship products.
         </p>
       </Reveal>
 
       <Reveal className="mt-8" delay={motionStagger}>
         <div
-          onPointerEnter={(event) => {
-            if (event.pointerType !== 'touch') setIsPointerOver(true);
-          }}
-          onPointerLeave={(event) => {
-            if (event.pointerType !== 'touch') setIsPointerOver(false);
-          }}
-          onFocusCapture={() => setIsFocusWithin(true)}
-          onBlurCapture={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setIsFocusWithin(false);
-          }}
+          role="tablist"
+          aria-label="Skill categories"
+          className="flex flex-wrap gap-2 rounded-2xl border border-border bg-surface p-2"
         >
-          <div
-            className="skills-category-marquee select-none border-y border-border"
-            aria-label="Skill categories"
-            onPointerEnter={(event) => {
-              if (event.pointerType !== 'touch') setMarqueeSpeed(0.2);
-            }}
-            onPointerLeave={(event) => {
-              if (event.pointerType !== 'touch') setMarqueeSpeed(1);
-            }}
-          >
-            <div ref={trackRef} className="skills-category-track">
-              <CategoryList activeCategoryId={activeCategoryId} onSelect={setActiveCategoryId} />
-              <CategoryList activeCategoryId={activeCategoryId} onSelect={setActiveCategoryId} repeated />
-            </div>
-          </div>
+          {skillCategories.map((category, index) => {
+            const active = category.id === activeCategory.id;
 
-          <div className="mt-8 flex min-h-64 flex-col items-center justify-center rounded-2xl border border-border bg-surface p-6 text-center md:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">Currently viewing</p>
-            <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em] md:text-heading-sm lg:text-4xl">
-              {activeCategory.label}
-            </h3>
-            {activeCategory.description && (
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            return (
+              <button
+                key={category.id}
+                ref={(node) => {
+                  tabRefs.current[index] = node;
+                }}
+                id={`skills-tab-${category.id}`}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-controls={`skills-panel-${category.id}`}
+                tabIndex={active ? 0 : -1}
+                onClick={() => setActiveCategoryId(category.id)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
+                className={`inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-xl px-4 text-sm font-medium whitespace-nowrap transition-[background-color,color] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground sm:flex-none sm:px-6 ${
+                  active
+                    ? 'bg-primary text-primary-foreground'
+                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+                }`}
+              >
+                {category.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          id={`skills-panel-${activeCategory.id}`}
+          role="tabpanel"
+          aria-labelledby={`skills-tab-${activeCategory.id}`}
+          className="mt-4 rounded-2xl border border-border bg-surface p-6 md:p-8"
+        >
+          <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
+            <div>
+              <h3 className="text-xl font-semibold tracking-[-0.03em] md:text-2xl lg:text-heading-sm">
+                {activeCategory.label}
+              </h3>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
                 {activeCategory.description}
               </p>
-            )}
-            <ul
-              className="mt-8 flex flex-wrap justify-center gap-6 md:gap-8"
-              aria-label={`${activeCategory.label} technologies`}
-            >
-              {activeCategory.skills.map((skill) => (
-                <li key={skill.name} className="flex w-20 flex-col items-center gap-2 text-center">
-                  <BrandIcon icon={skill.icon} className="h-8 w-8 text-primary" />
-                  <span className="text-xs text-muted-foreground">{skill.name}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex self-end flex-col items-end gap-2 text-xs text-muted-foreground">
-              <span>
-                {prefersReducedMotion || skillCategories.length <= 1
-                  ? 'Manual viewing'
-                  : isAutoRotating
-                    ? 'Auto-rotating'
-                    : 'Paused'}
-              </span>
-              <span className="h-1 w-24 overflow-hidden rounded-full bg-secondary" aria-hidden="true">
-                <span
-                  key={`${activeCategoryId}-${isAutoRotating}`}
-                  className="skills-auto-rotate-progress block h-full w-full rounded-full bg-primary"
-                  style={{
-                    animationDuration: `${AUTO_ROTATE_MS}ms`,
-                    animationPlayState: isAutoRotating ? 'running' : 'paused',
-                  }}
-                />
-              </span>
             </div>
+            <span className="shrink-0 self-start rounded-full bg-secondary px-4 py-2 font-mono text-xs font-medium text-foreground sm:self-end">
+              {activeCategory.skills.length} tools
+            </span>
           </div>
+
+          <ul
+            className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
+            aria-label={`${activeCategory.label} technologies`}
+          >
+            {activeCategory.skills.map((skill) => (
+              <li
+                key={skill.name}
+                className="flex flex-col items-center justify-center gap-4 rounded-xl border border-border bg-background px-4 py-6 text-center transition-colors duration-200 ease-out hover:border-foreground/25 hover:bg-secondary"
+              >
+                <BrandIcon icon={skill.icon} className="h-8 w-8 text-primary" />
+                <span className="text-sm font-medium text-foreground">{skill.name}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </Reveal>
     </section>

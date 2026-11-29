@@ -1,15 +1,12 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 
 type InteractiveMascotProps = {
   className?: string;
-  priority?: boolean;
-  sizes?: string;
 };
 
-export function InteractiveMascot({ className = '', priority = false, sizes = '256px' }: InteractiveMascotProps) {
+export function InteractiveMascot({ className = '' }: InteractiveMascotProps) {
   const mascotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -25,7 +22,9 @@ export function InteractiveMascot({ className = '', priority = false, sizes = '2
     let idleTimer = 0;
     let lastActivityTime = performance.now();
     let isSleeping = false;
+    let isVisible = true;
     let blinkAnimations: Animation[] = [];
+    let cachedBounds = mascot.getBoundingClientRect();
     const idleDelay = 10_000;
 
     const motion = {
@@ -44,6 +43,10 @@ export function InteractiveMascot({ className = '', priority = false, sizes = '2
       targetBodyX: 0,
       targetBodyY: 0,
       targetBodyRotation: 0,
+    };
+
+    const refreshBounds = () => {
+      cachedBounds = mascot.getBoundingClientRect();
     };
 
     const setMascotMotion = () => {
@@ -84,6 +87,12 @@ export function InteractiveMascot({ className = '', priority = false, sizes = '2
       Math.abs(motion.bodyRotationVelocity) < 0.02;
 
     const animateMotion = (time: number) => {
+      if (!isVisible) {
+        animationFrame = 0;
+        previousFrameTime = 0;
+        return;
+      }
+
       const deltaTime = previousFrameTime ? Math.min((time - previousFrameTime) / 1000, 0.032) : 1 / 60;
       previousFrameTime = time;
 
@@ -121,7 +130,7 @@ export function InteractiveMascot({ className = '', priority = false, sizes = '2
     };
 
     const startMotion = () => {
-      if (!animationFrame && !reducedMotion.matches) {
+      if (!animationFrame && isVisible && !reducedMotion.matches) {
         animationFrame = requestAnimationFrame(animateMotion);
       }
     };
@@ -136,21 +145,21 @@ export function InteractiveMascot({ className = '', priority = false, sizes = '2
     };
 
     const followPointer = (event: PointerEvent) => {
+      if (!isVisible) return;
       recordActivity();
       if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
 
-      const bounds = mascot.getBoundingClientRect();
-      const deltaX = event.clientX - (bounds.left + bounds.width / 2);
-      const deltaY = event.clientY - (bounds.top + bounds.height / 2);
+      const deltaX = event.clientX - (cachedBounds.left + cachedBounds.width / 2);
+      const deltaY = event.clientY - (cachedBounds.top + cachedBounds.height / 2);
       const distance = Math.hypot(deltaX, deltaY);
-      const strength = Math.min(distance / Math.max(bounds.width * 0.55, 120), 1);
+      const strength = Math.min(distance / Math.max(cachedBounds.width * 0.55, 120), 1);
       const directionX = distance ? deltaX / distance : 0;
       const directionY = distance ? deltaY / distance : 0;
 
-      motion.targetEyeX = directionX * strength * bounds.width * 0.052;
-      motion.targetEyeY = directionY * strength * bounds.width * 0.032;
-      motion.targetBodyX = directionX * strength * bounds.width * 0.01;
-      motion.targetBodyY = directionY * strength * bounds.width * 0.006;
+      motion.targetEyeX = directionX * strength * cachedBounds.width * 0.052;
+      motion.targetEyeY = directionY * strength * cachedBounds.width * 0.032;
+      motion.targetBodyX = directionX * strength * cachedBounds.width * 0.01;
+      motion.targetBodyY = directionY * strength * cachedBounds.width * 0.006;
       motion.targetBodyRotation = directionX * strength * 2.4;
       startMotion();
     };
@@ -160,6 +169,7 @@ export function InteractiveMascot({ className = '', priority = false, sizes = '2
     };
 
     const blink = () => {
+      if (!isVisible || reducedMotion.matches) return;
       blinkAnimations = Array.from(eyeGraphics, (eye) =>
         eye.animate(
           [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0.08)', offset: 0.45 }, { transform: 'scaleY(1)' }],
@@ -168,8 +178,17 @@ export function InteractiveMascot({ className = '', priority = false, sizes = '2
       );
     };
 
-    const scheduleNextBlink = () => {
+    const handleMascotTap = () => {
+      recordActivity();
       if (reducedMotion.matches) return;
+      blink();
+      motion.bodyVelocityY = -42;
+      motion.bodyRotationVelocity = (Math.random() > 0.5 ? 1 : -1) * 18;
+      startMotion();
+    };
+
+    const scheduleNextBlink = () => {
+      if (!isVisible || reducedMotion.matches) return;
 
       const delay = 2600 + Math.random() * 4000;
       nextBlinkTimer = window.setTimeout(() => {
@@ -195,7 +214,7 @@ export function InteractiveMascot({ className = '', priority = false, sizes = '2
 
     const enterSleep = () => {
       idleTimer = 0;
-      if (reducedMotion.matches || isSleeping) return;
+      if (!isVisible || reducedMotion.matches || isSleeping) return;
 
       isSleeping = true;
       mascot.dataset.sleeping = 'true';
@@ -205,6 +224,7 @@ export function InteractiveMascot({ className = '', priority = false, sizes = '2
 
     const checkIdle = () => {
       idleTimer = 0;
+      if (!isVisible) return;
       const remainingTime = idleDelay - (performance.now() - lastActivityTime);
 
       if (remainingTime <= 0) {
@@ -215,12 +235,13 @@ export function InteractiveMascot({ className = '', priority = false, sizes = '2
     };
 
     const scheduleIdleCheck = () => {
-      if (!idleTimer && !reducedMotion.matches && !isSleeping) {
+      if (!idleTimer && isVisible && !reducedMotion.matches && !isSleeping) {
         idleTimer = window.setTimeout(checkIdle, idleDelay);
       }
     };
 
     function recordActivity() {
+      if (!isVisible) return;
       lastActivityTime = performance.now();
 
       if (isSleeping) {
@@ -231,6 +252,12 @@ export function InteractiveMascot({ className = '', priority = false, sizes = '2
 
       scheduleIdleCheck();
     }
+
+    const handleScroll = () => {
+      if (!isVisible) return;
+      refreshBounds();
+      recordActivity();
+    };
 
     const handleMotionPreference = () => {
       stopBlinking();
@@ -261,31 +288,59 @@ export function InteractiveMascot({ className = '', priority = false, sizes = '2
           targetBodyRotation: 0,
         });
         setMascotMotion();
-      } else {
+      } else if (isVisible) {
         lastActivityTime = performance.now();
         scheduleNextBlink();
         scheduleIdleCheck();
       }
     };
 
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible) {
+        refreshBounds();
+        if (!reducedMotion.matches) {
+          lastActivityTime = performance.now();
+          if (!isSleeping) scheduleNextBlink();
+          scheduleIdleCheck();
+        }
+      } else {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+        previousFrameTime = 0;
+        stopBlinking();
+        window.clearTimeout(idleTimer);
+        idleTimer = 0;
+      }
+    });
+
+    const resizeObserver = new ResizeObserver(refreshBounds);
+
+    visibilityObserver.observe(mascot);
+    resizeObserver.observe(mascot);
     scheduleNextBlink();
     scheduleIdleCheck();
+
+    mascot.addEventListener('pointerdown', handleMascotTap, { passive: true });
     window.addEventListener('pointermove', followPointer, { passive: true });
     window.addEventListener('pointerdown', recordActivity, { passive: true });
     window.addEventListener('keydown', recordActivity);
-    window.addEventListener('scroll', recordActivity, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('pointerout', handlePointerOut, { passive: true });
     window.addEventListener('blur', resetMascot);
     reducedMotion.addEventListener('change', handleMotionPreference);
 
     return () => {
+      visibilityObserver.disconnect();
+      resizeObserver.disconnect();
       cancelAnimationFrame(animationFrame);
       stopBlinking();
       window.clearTimeout(idleTimer);
+      mascot.removeEventListener('pointerdown', handleMascotTap);
       window.removeEventListener('pointermove', followPointer);
       window.removeEventListener('pointerdown', recordActivity);
       window.removeEventListener('keydown', recordActivity);
-      window.removeEventListener('scroll', recordActivity);
+      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('pointerout', handlePointerOut);
       window.removeEventListener('blur', resetMascot);
       reducedMotion.removeEventListener('change', handleMotionPreference);
@@ -302,17 +357,23 @@ export function InteractiveMascot({ className = '', priority = false, sizes = '2
 
       <span className="interactive-mascot-breath">
         <span className="interactive-mascot-character">
-          <Image src="/images/mascot/parts/body.svg" alt="" fill priority={priority} sizes={sizes} draggable={false} />
+          <svg viewBox="0 0 512 512" fill="none" className="h-full w-full" aria-hidden="true">
+            <circle cx="256" cy="256" r="256" className="fill-primary" />
+          </svg>
 
           <span className="interactive-mascot-eye interactive-mascot-eye-left">
             <span className="interactive-mascot-eye-graphic">
-              <Image src="/images/mascot/parts/left-eye.svg" alt="" fill sizes="50px" draggable={false} />
+              <svg viewBox="0 0 64 104" fill="none" className="h-full w-full" aria-hidden="true">
+                <rect width="64" height="104" rx="32" className="fill-primary-foreground" />
+              </svg>
             </span>
           </span>
 
           <span className="interactive-mascot-eye interactive-mascot-eye-right">
             <span className="interactive-mascot-eye-graphic">
-              <Image src="/images/mascot/parts/right-eye.svg" alt="" fill sizes="50px" draggable={false} />
+              <svg viewBox="0 0 64 104" fill="none" className="h-full w-full" aria-hidden="true">
+                <rect width="64" height="104" rx="32" className="fill-primary-foreground" />
+              </svg>
             </span>
           </span>
         </span>

@@ -5,11 +5,13 @@ import {
   siFlask,
   siFlutter,
   siGit,
+  siGithub,
   siKotlin,
   siLaravel,
   type SimpleIcon,
   siMysql,
   siNestjs,
+  siNextdotjs,
   siOpenjdk,
   siPostgresql,
   siPrisma,
@@ -34,8 +36,9 @@ export type SkillCategory = {
 };
 
 export const frontendSkills: Skill[] = [
-  { name: 'Flutter', icon: siFlutter },
+  { name: 'Next.js', icon: siNextdotjs },
   { name: 'React', icon: siReact },
+  { name: 'TypeScript', icon: siTypescript },
   { name: 'Tailwind CSS', icon: siTailwindcss },
   { name: 'Vite', icon: siVite },
 ];
@@ -48,59 +51,52 @@ export const mobileSkills: Skill[] = [
 ];
 
 export const backendSkills: Skill[] = [
-  { name: 'Laravel', icon: siLaravel },
   { name: 'NestJS', icon: siNestjs },
   { name: 'Express.js', icon: siExpress },
+  { name: 'Laravel', icon: siLaravel },
   { name: 'Flask', icon: siFlask },
   { name: 'Prisma', icon: siPrisma },
   { name: 'PostgreSQL', icon: siPostgresql },
   { name: 'MySQL', icon: siMysql },
-  { name: 'TypeScript', icon: siTypescript },
   { name: 'Python', icon: siPython },
 ];
 
-export const uiuxSkills: Skill[] = [{ name: 'Figma', icon: siFigma }];
-
-export const otherSkills: Skill[] = [{ name: 'Git', icon: siGit }];
+export const designWorkflowSkills: Skill[] = [
+  { name: 'Figma', icon: siFigma },
+  { name: 'Git', icon: siGit },
+  { name: 'GitHub', icon: siGithub },
+];
 
 export const skillCategories: SkillCategory[] = [
   {
     id: 'frontend',
-    label: 'Frontend Development',
-    description: 'Building responsive and interactive user interfaces.',
+    label: 'Frontend',
+    description: 'Crafting fast, accessible, and responsive web interfaces with clean component architecture.',
     skills: frontendSkills,
   },
   {
     id: 'mobile',
-    label: 'Mobile Development',
-    description: 'Developing cross-platform and native mobile applications.',
+    label: 'Mobile',
+    description: 'Building cross-platform Flutter apps and native Android experiences.',
     skills: mobileSkills,
   },
   {
     id: 'backend',
-    label: 'Backend Development',
-    description: 'Building robust and scalable server-side applications and APIs.',
+    label: 'Backend & Data',
+    description: 'Designing structured APIs, relational data models, and reliable server-side services.',
     skills: backendSkills,
   },
   {
-    id: 'uiux',
-    label: 'UI/UX Design',
-    description: 'Designing intuitive and beautiful experiences and interfaces.',
-    skills: uiuxSkills,
-  },
-  {
-    id: 'other',
-    label: 'Other',
-    description: 'Additional tools for collaboration and convenience.',
-    skills: otherSkills,
+    id: 'design-workflow',
+    label: 'Design & Workflow',
+    description: 'Shaping interface systems in Figma and shipping collaboratively with disciplined version control.',
+    skills: designWorkflowSkills,
   },
 ];
 
 const skillsByName = new Map(
   skillCategories.flatMap((category) => category.skills).map((skill) => [skill.name, skill]),
 );
-
-export const skills: Skill[] = [...skillsByName.values()];
 
 export function getSkillByName(name: string) {
   return skillsByName.get(name);
