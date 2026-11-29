@@ -38,12 +38,11 @@ Keep page alignment consistent across all sections and pages.
 
 ## 3. Typography
 
-Use four typefaces with distinct, consistent roles. Load them with `next/font/google`.
+Use two typefaces with distinct, consistent roles. Load them with `next/font/google`.
 
-- **Instrument Sans** is the default for body text, navigation, buttons, eyebrows, labels, and captions.
-- **Bricolage Grotesque** is for display text and semantic headings (`h1`–`h4`).
-- **JetBrains Mono** is reserved for numeric stats, timelines, keyboard shortcuts, and code-like metadata. Do not use it for normal prose or eyebrows.
-- **Architects Daughter** is a sparing accent for short expressive phrases, such as the footer tagline and selected words in section headings. Do not use it for paragraphs, UI controls, or metadata.
+- **Instrument Sans** is the sole UI and editorial typeface for display text, semantic headings (`h1`–`h4`), body copy, navigation, buttons, labels, and captions.
+- **JetBrains Mono** is reserved for numeric stats, timelines, keyboard shortcuts, and code-like metadata. Do not use it for normal prose.
+- Do not introduce comic, handwritten, or novelty display fonts.
 - Keep the typography scale below unchanged across font roles.
 
 | Style   | Desktop | Tablet | Mobile |
@@ -159,15 +158,15 @@ Use borders, background colors, and spacing instead of shadows.
 
 ## 7. Colors
 
-- Use semantic light-only colors defined in `globals.css`.
+- Use semantic light-only neutral colors defined in `globals.css`.
 - Prefer tokens such as:
-  - `background` (`#f8f9fa`)
-  - `foreground` (`#0a0a0a`)
+  - `background` (`#fafafa`)
+  - `foreground` (`#09090b`)
   - `surface` (`#ffffff`)
-  - `secondary` (`#f3f4f6`)
-  - `muted-foreground` (`#59606d` — WCAG AA compliant on `background`, `surface`, and `secondary`)
-  - `border` (`#e5e7eb`)
-  - `primary` (`#111111`)
+  - `secondary` (`#f4f4f5`)
+  - `muted-foreground` (`#52525b` — WCAG AA+ compliant on `background`, `surface`, and `secondary`)
+  - `border` (`#e4e4e7`)
+  - `primary` (`#09090b`)
   - `primary-foreground` (`#ffffff`)
   - `success`, `warning`, `info`
 - Do not introduce arbitrary hardcoded colors when an appropriate theme token exists.
