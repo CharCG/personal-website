@@ -43,7 +43,7 @@ export function MonkeytypeCard() {
       </div>
 
       {hasStats ? (
-        <div className="mt-6 flex flex-1 flex-col justify-end">
+        <div className="mt-6 flex flex-1 flex-col justify-between">
           {personalBest && (
             <div className="flex flex-wrap items-end gap-x-2 gap-y-2">
               <span className="font-mono text-4xl font-semibold leading-none tracking-[-0.04em]">

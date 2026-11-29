@@ -24,7 +24,7 @@ export function SpotifyCard() {
         <BrandIcon icon={siSpotify} className="h-6 w-6 shrink-0 md:h-8 md:w-8" />
       </div>
 
-      <div className="mt-auto pt-6">
+      <div className="mt-6">
         {isLoading ? (
           <div className="space-y-4" role="status" aria-label="Loading recent songs">
             {[0, 1].map((item) => (

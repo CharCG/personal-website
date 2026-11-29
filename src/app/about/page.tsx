@@ -55,7 +55,7 @@ export default function About() {
             </div>
           </div>
 
-          <div className="grid min-w-0 auto-rows-fr gap-4 pt-8 md:grid-cols-2 md:pt-10 lg:pt-12">
+          <div className="grid min-w-0 gap-4 pt-8 md:grid-cols-2 md:pt-10 lg:pt-12">
             <Reveal className="h-full min-w-0" delay={motionStagger}>
               <GlobeCard />
             </Reveal>

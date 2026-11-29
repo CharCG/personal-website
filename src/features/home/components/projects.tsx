@@ -7,9 +7,6 @@ import { motionStagger } from '@/shared/motion/config';
 import { Reveal } from '@/shared/motion/reveal';
 
 export function ProjectsSection() {
-  const featuredProject = homeProjects[0];
-  const otherProjects = homeProjects.slice(1);
-
   return (
     <section id="projects" className="mx-auto max-w-content px-6 pt-12 md:px-6 md:pt-16 lg:px-8 lg:pt-20">
       <Reveal className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
@@ -31,15 +28,9 @@ export function ProjectsSection() {
         </ButtonLink>
       </Reveal>
 
-      {featuredProject && (
-        <Reveal className="mt-8 md:mt-10" delay={motionStagger}>
-          <ProjectCard project={featuredProject} headingLevel="h3" variant="featured" />
-        </Reveal>
-      )}
-
-      <div className={`${featuredProject ? 'mt-4' : 'mt-8 md:mt-10'} grid gap-4 md:grid-cols-2`}>
-        {otherProjects.map((project, index) => (
-          <Reveal key={project.slug} className="h-full" delay={index * motionStagger}>
+      <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-2">
+        {homeProjects.map((project, index) => (
+          <Reveal key={project.slug} className="h-full" delay={(index % 4) * motionStagger}>
             <ProjectCard project={project} headingLevel="h3" />
           </Reveal>
         ))}

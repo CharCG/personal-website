@@ -23,7 +23,7 @@ export function GitHubContributionsCard() {
   }, [hasCalendar]);
 
   return (
-    <article className="flex h-full min-w-0 max-w-full flex-col justify-between rounded-2xl border border-border bg-surface p-6">
+    <article className="flex h-full min-w-0 max-w-full flex-col rounded-2xl border border-border bg-surface p-6">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">On Vibing</p>

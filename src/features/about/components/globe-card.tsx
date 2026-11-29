@@ -59,8 +59,8 @@ export function GlobeCard() {
         diffuse: 1.2,
         scale: 1,
         mapSamples: 16000,
-        mapBrightness: 4,
-        baseColor: readThemeColor('--muted-foreground', [0.35, 0.38, 0.43]),
+        mapBrightness: 4.5,
+        baseColor: [0.42, 0.45, 0.5],
         markerColor: readThemeColor('--surface', [1, 1, 1]),
         glowColor: readThemeColor('--secondary', [0.95, 0.96, 0.97]),
         markers: [{ location: jakartaLocation, size: 0.08, id: 'indonesia' }],
@@ -182,16 +182,17 @@ export function GlobeCard() {
   }, []);
 
   return (
-    <article className="relative flex h-full min-h-80 flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface p-6">
+    <article className="relative h-full min-h-72 overflow-hidden rounded-2xl border border-border bg-surface p-6">
       <div className="relative z-10 flex items-start justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Based In</p>
           <h2 className="mt-2 text-xl font-semibold tracking-[-0.03em] md:text-2xl">Jakarta, Indonesia</h2>
+          <p className="mt-2 text-xs text-muted-foreground">Drag or use arrow keys to explore</p>
         </div>
         <FaLocationDot className="h-6 w-6 shrink-0 text-primary md:h-8 md:w-8" aria-hidden="true" />
       </div>
 
-      <div className="relative mx-auto mt-4 aspect-square w-full max-w-64 px-4 sm:max-w-xs sm:px-0">
+      <div className="absolute inset-x-8 top-24 mx-auto aspect-square max-w-sm sm:inset-x-0">
         <div
           ref={globeContainerRef}
           className="h-full w-full touch-none cursor-grab rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground active:cursor-grabbing"
@@ -204,8 +205,6 @@ export function GlobeCard() {
           Indonesia
         </span>
       </div>
-
-      <p className="relative z-10 mt-4 text-center text-xs text-muted-foreground">Drag or use arrow keys to explore</p>
     </article>
   );
 }

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { FaArrowRight } from 'react-icons/fa6';
 
-import { CopyEmailButton } from '@/shared/components/layout/copy-email-button';
 import { SocialLinks } from '@/shared/components/social-links';
 import { emailContact, githubContact, linkedinContact } from '@/shared/data/contacts';
 import { navigationItems } from '@/shared/data/navigation';
@@ -9,7 +8,6 @@ import { projects } from '@/shared/data/projects';
 import { motionStagger } from '@/shared/motion/config';
 import { Reveal } from '@/shared/motion/reveal';
 
-const emailAddress = emailContact.link.replace(/^mailto:/, '');
 const footerLinkClassName =
   'inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors duration-200 ease-out hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground';
 
@@ -101,9 +99,6 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-            <div className="mt-4">
-              <CopyEmailButton email={emailAddress} />
-            </div>
           </div>
         </Reveal>
 
