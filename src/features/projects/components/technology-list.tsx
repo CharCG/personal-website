@@ -5,12 +5,22 @@ import { getSkillByName } from '@/shared/data/skills';
 
 type TechnologyListProps = Pick<Project, 'technologies'> & {
   className?: string;
+  label?: string;
+  maxVisible?: number;
 };
 
-export function TechnologyList({ technologies, className = '' }: TechnologyListProps) {
+export function TechnologyList({
+  technologies,
+  className = '',
+  label = 'Technologies used',
+  maxVisible,
+}: TechnologyListProps) {
+  const visibleTechnologies = maxVisible ? technologies.slice(0, maxVisible) : technologies;
+  const remainingCount = maxVisible ? Math.max(technologies.length - maxVisible, 0) : 0;
+
   return (
-    <ul className={`flex flex-wrap gap-2 ${className}`} aria-label="Technologies used">
-      {technologies.map((technology) => {
+    <ul className={`flex flex-wrap gap-2 ${className}`} aria-label={label}>
+      {visibleTechnologies.map((technology) => {
         const skill = getSkillByName(technology);
 
         return (
@@ -29,6 +39,11 @@ export function TechnologyList({ technologies, className = '' }: TechnologyListP
           </li>
         );
       })}
+      {remainingCount > 0 && (
+        <li>
+          <Chip className="font-mono font-medium text-muted-foreground">+{remainingCount}</Chip>
+        </li>
+      )}
     </ul>
   );
 }

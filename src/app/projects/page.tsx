@@ -17,20 +17,20 @@ export default function ProjectsPage() {
     <div className="flex min-h-screen flex-col bg-background">
       <Navbar />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto w-full max-w-content px-6 pt-32 md:px-6 md:pt-40 lg:px-8">
-          <Reveal className="grid gap-6 md:grid-cols-2 md:items-end md:gap-16">
+          <div className="grid gap-6 md:grid-cols-2 md:items-end md:gap-16">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.4em] text-muted-foreground">Projects</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Projects</p>
               <h1 className="mt-4 text-heading-sm font-bold leading-tight tracking-[-0.04em] md:text-4xl lg:text-5xl">
-                Selected Works
+                Selected <span className="font-accent font-normal tracking-normal">Works</span>
               </h1>
             </div>
-            <p className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            <p className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg lg:text-xl">
               A collection of products shaped through critical problem solving, thoughtful design, and careful
               engineering.
             </p>
-          </Reveal>
+          </div>
 
           <div className="mt-10 grid gap-4 lg:grid-cols-2">
             {projects.map((project, index) => (
@@ -39,7 +39,7 @@ export default function ProjectsPage() {
                 className={`h-full ${index === 0 ? 'lg:col-span-2' : ''}`}
                 delay={(index % 4) * motionStagger}
               >
-                <ProjectCard project={project} variant={index === 0 ? 'featured' : 'default'} />
+                <ProjectCard project={project} variant={index === 0 ? 'featured' : 'default'} preload={index === 0} />
               </Reveal>
             ))}
           </div>

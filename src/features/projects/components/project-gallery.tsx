@@ -2,8 +2,8 @@
 
 import { AnimatePresence, m } from 'motion/react';
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
-import { FaChevronLeft, FaChevronRight, FaXmark } from 'react-icons/fa6';
+import { type PointerEvent, useEffect, useRef, useState } from 'react';
+import { FaChevronLeft, FaChevronRight, FaExpand, FaXmark } from 'react-icons/fa6';
 
 import { motionDuration, motionEaseOut, motionEaseOutCss } from '@/shared/motion/config';
 import { useReducedMotion } from '@/shared/motion/use-reduced-motion';
@@ -13,10 +13,14 @@ type ProjectGalleryProps = {
   images: `/${string}`[];
 };
 
+const SWIPE_THRESHOLD_PX = 40;
+
 export function ProjectGallery({ projectTitle, images }: ProjectGalleryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openAnimationRef = useRef<Animation | null>(null);
   const closeAnimationRef = useRef<Animation | null>(null);
+  const swipeStartXRef = useRef<number | null>(null);
+  const didSwipeRef = useRef(false);
   const prefersReducedMotion = useReducedMotion();
   const [selectedIndex, setSelectedIndex] = useState(0);
   const selectedImage = images[selectedIndex];
@@ -87,10 +91,44 @@ export function ProjectGallery({ projectTitle, images }: ProjectGalleryProps) {
     setSelectedIndex((current) => (current + 1) % images.length);
   };
 
+  const handleSwipeStart = (event: PointerEvent<HTMLDivElement>) => {
+    if (images.length <= 1 || event.pointerType === 'mouse') return;
+    swipeStartXRef.current = event.clientX;
+    didSwipeRef.current = false;
+  };
+
+  const handleSwipeEnd = (event: PointerEvent<HTMLDivElement>) => {
+    if (swipeStartXRef.current === null) return;
+    const deltaX = event.clientX - swipeStartXRef.current;
+    swipeStartXRef.current = null;
+
+    if (Math.abs(deltaX) >= SWIPE_THRESHOLD_PX) {
+      didSwipeRef.current = true;
+      if (deltaX > 0) showPreviousImage();
+      else showNextImage();
+    }
+  };
+
   return (
     <>
-      <div className="min-w-0 rounded-2xl border border-border bg-secondary p-4 md:p-6">
-        <div className="relative aspect-video min-w-0 overflow-hidden rounded-xl bg-surface">
+      <div
+        className="min-w-0 rounded-2xl border border-border bg-secondary p-4 md:p-6"
+        onKeyDown={(event) => {
+          if (images.length > 1 && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+            event.preventDefault();
+            if (event.key === 'ArrowLeft') showPreviousImage();
+            else showNextImage();
+          }
+        }}
+      >
+        <div
+          className="relative aspect-video min-w-0 touch-pan-y overflow-hidden rounded-xl bg-surface"
+          onPointerDown={handleSwipeStart}
+          onPointerUp={handleSwipeEnd}
+          onPointerCancel={() => {
+            swipeStartXRef.current = null;
+          }}
+        >
           <AnimatePresence initial={false} mode="wait">
             {selectedImage && (
               <m.div
@@ -107,7 +145,7 @@ export function ProjectGallery({ projectTitle, images }: ProjectGalleryProps) {
                   fill
                   sizes="(max-width: 1023px) calc(100vw - 80px), 760px"
                   className="object-contain"
-                  priority={selectedIndex === 0}
+                  preload={selectedIndex === 0}
                 />
               </m.div>
             )}
@@ -115,10 +153,24 @@ export function ProjectGallery({ projectTitle, images }: ProjectGalleryProps) {
 
           <button
             type="button"
-            onClick={() => openImage(selectedIndex)}
-            aria-label={`Open ${projectTitle} project preview ${selectedIndex + 1}`}
-            className="absolute inset-0 z-10 cursor-zoom-in rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-          />
+            onClick={() => {
+              if (didSwipeRef.current) {
+                didSwipeRef.current = false;
+                return;
+              }
+              openImage(selectedIndex);
+            }}
+            aria-label={`Expand ${projectTitle} project preview ${selectedIndex + 1}`}
+            className="group absolute inset-0 z-10 cursor-zoom-in rounded-xl focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-foreground"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-foreground transition-colors duration-200 ease-out group-hover:border-foreground/30 group-hover:bg-secondary"
+            >
+              <FaExpand className="text-xs" />
+              <span className="hidden sm:inline">Expand</span>
+            </span>
+          </button>
 
           {images.length > 1 && (
             <>
@@ -126,7 +178,7 @@ export function ProjectGallery({ projectTitle, images }: ProjectGalleryProps) {
                 type="button"
                 onClick={showPreviousImage}
                 aria-label="View previous project image"
-                className="absolute left-4 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface text-sm transition-colors duration-200 ease-out hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                className="absolute left-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-base transition-colors duration-200 ease-out hover:border-foreground/30 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
               >
                 <FaChevronLeft aria-hidden="true" />
               </button>
@@ -134,7 +186,7 @@ export function ProjectGallery({ projectTitle, images }: ProjectGalleryProps) {
                 type="button"
                 onClick={showNextImage}
                 aria-label="View next project image"
-                className="absolute right-4 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface text-sm transition-colors duration-200 ease-out hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                className="absolute right-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-base transition-colors duration-200 ease-out hover:border-foreground/30 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
               >
                 <FaChevronRight aria-hidden="true" />
               </button>
@@ -143,20 +195,20 @@ export function ProjectGallery({ projectTitle, images }: ProjectGalleryProps) {
         </div>
 
         {images.length > 1 && (
-          <div className="mt-4 flex justify-center" aria-label="Choose a project image">
+          <div role="group" className="mt-4 flex justify-center gap-2" aria-label="Choose a project image">
             {images.map((image, index) => (
               <button
                 key={`${image}-${index}`}
                 type="button"
                 onClick={() => setSelectedIndex(index)}
-                aria-label={`View project image ${index + 1}`}
+                aria-label={`View project image ${index + 1} of ${images.length}`}
                 aria-current={selectedIndex === index ? 'true' : undefined}
-                className="flex h-6 w-6 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 ease-out hover:bg-surface/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
               >
                 <span
                   aria-hidden="true"
-                  className={`h-2 w-2 rounded-full transition-colors duration-200 ease-out ${
-                    selectedIndex === index ? 'bg-primary' : 'bg-border'
+                  className={`h-2 rounded-full transition-[background-color,width] duration-200 ease-out ${
+                    selectedIndex === index ? 'w-6 bg-primary' : 'w-2 bg-muted-foreground/60'
                   }`}
                 />
               </button>
@@ -212,7 +264,7 @@ export function ProjectGallery({ projectTitle, images }: ProjectGalleryProps) {
                 type="button"
                 onClick={showPreviousImage}
                 aria-label="View previous project image"
-                className="absolute left-4 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface text-lg transition-colors duration-200 ease-out hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                className="absolute left-4 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-lg transition-colors duration-200 ease-out hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
               >
                 <FaChevronLeft aria-hidden="true" />
               </button>
@@ -220,11 +272,15 @@ export function ProjectGallery({ projectTitle, images }: ProjectGalleryProps) {
                 type="button"
                 onClick={showNextImage}
                 aria-label="View next project image"
-                className="absolute right-4 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface text-lg transition-colors duration-200 ease-out hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                className="absolute right-4 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-lg transition-colors duration-200 ease-out hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
               >
                 <FaChevronRight aria-hidden="true" />
               </button>
-              <p className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium">
+              <p
+                aria-live="polite"
+                aria-atomic="true"
+                className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full border border-border bg-surface px-4 py-2 font-mono text-xs font-medium text-foreground"
+              >
                 {selectedIndex + 1} / {images.length}
               </p>
             </>
@@ -234,7 +290,7 @@ export function ProjectGallery({ projectTitle, images }: ProjectGalleryProps) {
             type="button"
             onClick={closeImage}
             aria-label="Close image preview"
-            className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-surface text-lg transition-colors duration-200 ease-out hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+            className="absolute right-4 top-4 z-10 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-lg transition-colors duration-200 ease-out hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
           >
             <FaXmark aria-hidden="true" />
           </button>

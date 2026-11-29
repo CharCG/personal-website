@@ -16,17 +16,19 @@ export function ProjectNavigation({ previousProject, nextProject }: ProjectNavig
         {previousProject && (
           <Link
             href={`/projects/${previousProject.slug}`}
-            className="group flex min-h-28 items-center gap-4 rounded-2xl border border-border bg-surface p-6 transition-colors duration-200 ease-out hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+            className="group flex min-h-28 items-center gap-4 rounded-2xl border border-border bg-surface p-6 transition-colors duration-200 ease-out hover:border-foreground/30 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
           >
             <FaArrowLeft
               aria-hidden="true"
               className="shrink-0 text-lg transition-transform duration-200 ease-out motion-safe:group-hover:-translate-x-1"
             />
             <span className="flex min-w-0 flex-1 flex-col items-start">
-              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
                 Previous Project
               </span>
-              <span className="mt-2 text-xl font-semibold tracking-[-0.03em]">{previousProject.title}</span>
+              <span className="mt-2 font-heading text-xl font-semibold tracking-[-0.03em] break-words">
+                {previousProject.title}
+              </span>
             </span>
           </Link>
         )}
@@ -34,15 +36,17 @@ export function ProjectNavigation({ previousProject, nextProject }: ProjectNavig
         {nextProject && (
           <Link
             href={`/projects/${nextProject.slug}`}
-            className={`group flex min-h-28 items-center gap-4 rounded-2xl border border-border bg-surface p-6 text-right transition-colors duration-200 ease-out hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground ${
+            className={`group flex min-h-28 items-center gap-4 rounded-2xl border border-border bg-surface p-6 text-right transition-colors duration-200 ease-out hover:border-foreground/30 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground ${
               previousProject ? '' : 'sm:col-start-2'
             }`}
           >
             <span className="flex min-w-0 flex-1 flex-col items-end">
-              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
                 Next Project
               </span>
-              <span className="mt-2 text-xl font-semibold tracking-[-0.03em]">{nextProject.title}</span>
+              <span className="mt-2 font-heading text-xl font-semibold tracking-[-0.03em] break-words">
+                {nextProject.title}
+              </span>
             </span>
             <FaArrowRight
               aria-hidden="true"
